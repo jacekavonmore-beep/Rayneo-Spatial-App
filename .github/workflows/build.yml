@@ -9,7 +9,11 @@ jobs:
       - name: Configure and Build
         run: |
           cmake -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          cmake --build build --config Release --target rayneo_spatial_app
           cmake --build build --config Release
+          if (Test-Path "build/Release/RayNeo Spatial.exe") {
+            Copy-Item "build/Release/RayNeo Spatial.exe" "build/RayNeo Spatial.exe" -Force
+          }
           powershell -ExecutionPolicy Bypass -File scripts/stage-portable.ps1
       - uses: actions/upload-artifact@v4
         with:
