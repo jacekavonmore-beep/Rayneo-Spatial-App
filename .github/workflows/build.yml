@@ -11,11 +11,11 @@ jobs:
           cmake -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
           cmake --build build --config Release
           Copy-Item "build/Release/*.exe" "build/" -Force
+          Copy-Item "build/Release/*.dll" "build/" -Force
           powershell -ExecutionPolicy Bypass -File scripts/stage-portable.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: RayNeo-Spatial-Portable
           path: |
-            build/Release/*.exe
+            build/Release/*.dll
             dist/**
-            portable/**
