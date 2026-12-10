@@ -1,0 +1,20 @@
+name: Build Windows
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Configure and Build
+        run: |
+          cmake -B build -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake"
+          cmake --build build --config Release
+          powershell -ExecutionPolicy Bypass -File scripts/stage-portable.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RayNeo-Spatial-Portable
+          path: |
+            build/Release/*.exe
+            dist/**
+            portable/**
